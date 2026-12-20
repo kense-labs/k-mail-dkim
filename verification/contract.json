@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 6376 DKIM 签名校验：验证版本 v=1、算法白名单（rsa-sha256/ed25519-sha256）、正文摘要匹配、签名有效期与密钥有效位。",
+  "domain": "算法、正文摘要匹配、过期时间 x= 与密码学验签结果组合。",
+  "mutant": [
+    "exp_sec > 0 && now_sec >= exp_sec",
+    "exp_sec > 0 && now_sec > exp_sec"
+  ]
+}
