@@ -1,6 +1,6 @@
 namespace mail_dkim;
 import std;
-import .internal.core;
+import .internal.mail_dkim_core;
 
 struct DkimResult {
     ok:       bool = false,
@@ -18,7 +18,7 @@ fn dkim_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn hash_body(body: const u8[:]) -> u64 {
-    return core::body_digest(body);
+    return mail_dkim_core::body_digest(body);
 }
 
 fn verify_mail(
@@ -32,7 +32,7 @@ fn verify_mail(
     now_sec:    i64,
     exp_sec:    i64,
 ) -> DkimResult {
-    if version != 1 || !core::valid_alg(alg) {
+    if version != 1 || !mail_dkim_core::valid_alg(alg) {
         return DkimResult { ok: false, rc: 1, verified: false };
     }
     if domain.len == 0 || selector.len == 0 {
@@ -41,7 +41,7 @@ fn verify_mail(
     if exp_sec > 0 && now_sec >= exp_sec {
         return DkimResult { ok: false, rc: 3, verified: false };
     }
-    if core::body_digest(body) != claimed_bh || !sig_valid {
+    if mail_dkim_core::body_digest(body) != claimed_bh || !sig_valid {
         return DkimResult { ok: false, rc: 4, verified: false };
     }
     return DkimResult { ok: true, rc: 0, verified: true };

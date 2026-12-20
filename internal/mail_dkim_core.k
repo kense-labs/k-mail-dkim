@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_dkim_core;
 import std;
 
 fn valid_alg(a: const u8[:]) -> bool {
