@@ -18,5 +18,16 @@ fn main() {
     // 03: no-expiry signature (exp_sec=0) passes
     let r2 = mail_dkim::verify_mail(1, "ed25519-sha256", "kense.dev", "k1", "hello mail", bh, true, 999, 0);
     assert(r2.ok && r2.verified);
+    // diagnostic coverage
+    assert(mail_dkim::dkim_diagnostic(0) == "ok");
+    assert(mail_dkim::dkim_diagnostic(1) == "invalid_dkim_version_or_alg");
+    assert(mail_dkim::dkim_diagnostic(2) == "missing_domain_or_selector");
+    assert(mail_dkim::dkim_diagnostic(3) == "dkim_signature_expired");
+    assert(mail_dkim::dkim_diagnostic(4) == "dkim_body_hash_or_sig_failed");
+    assert(mail_dkim::dkim_diagnostic(99) == "unknown_dkim_error");
+    assert(mail_dkim::dkim_diagnostic(-1) == "unknown_dkim_error");
+    // edge coverage
+    let e4 = mail_dkim::verify_mail(1, "rsa-sha256", "", "s1", "hello mail", bh, true, 100, 200);
+    assert(!e4.ok && e4.rc == 2 && mail_dkim::dkim_diagnostic(e4.rc) == "missing_domain_or_selector");
     print("E2E OK");
 }
