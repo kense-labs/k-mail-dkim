@@ -1,6 +1,6 @@
 # k-mail-dkim
 
-K0527 · 邮件签名验证 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0527 · 邮件签名验证 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 6376 DKIM 签名校验：验证版本 v=1、算法白名单（rsa-sha256/ed25519-sha256）、正文摘要匹配、签名有效期与密钥有效位。
 
@@ -11,7 +11,7 @@ RFC 6376 DKIM 签名校验：验证版本 v=1、算法白名单（rsa-sha256/ed2
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_dkim;`：
 
 ```sh
-k add kense-labs/k-mail-dkim --version "^0.1.0"
+k add kense-labs/k-mail-dkim --version "^0.1.1"
 k lock
 k audit
 ```
