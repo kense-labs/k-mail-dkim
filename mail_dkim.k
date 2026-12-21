@@ -8,7 +8,7 @@ struct DkimResult {
     verified: bool = false,
 }
 
-fn dkim_diagnostic(rc: i64) -> const u8[:] {
+inline fn dkim_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dkim_version_or_alg"; }
     if rc == 2 { return "missing_domain_or_selector"; }
@@ -17,11 +17,11 @@ fn dkim_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_dkim_error";
 }
 
-fn hash_body(body: const u8[:]) -> u64 {
+inline fn hash_body(body: const u8[:]) -> u64 {
     return mail_dkim_core::body_digest(body);
 }
 
-fn verify_mail(
+inline fn verify_mail(
     version:    i64,
     alg:        const u8[:],
     domain:     const u8[:],
